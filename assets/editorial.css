@@ -426,12 +426,42 @@ html:has(#minibox:not(:empty)) { scroll-padding-bottom: calc(76px + env(safe-are
   box-shadow: inset 0 1px 0 var(--card-glow), 0 2px 4px rgb(55 44 23 / 5%);
 }
 .list { gap: 7px; }
-.talk[data-series-cover="0"] { --cover: url("cover-0.webp"); }
-.talk[data-series-cover="1"] { --cover: url("cover-1.webp"); }
-.talk[data-series-cover="2"] { --cover: url("cover-2.webp"); }
-.talk[data-series-cover="3"] { --cover: url("cover-3.webp"); }
-.talk[data-series-cover="4"] { --cover: url("cover-4.webp"); }
-.talk[data-series-cover="5"] { --cover: url("cover-5.webp"); }
+.talk[data-cover="0"] { --cover: url("cover-0.webp"); }
+.talk[data-cover="1"] { --cover: url("cover-1.webp"); }
+.talk[data-cover="2"] { --cover: url("cover-2.webp"); }
+.talk[data-cover="3"] { --cover: url("cover-3.webp"); }
+.talk[data-cover="4"] { --cover: url("cover-4.webp"); }
+.talk[data-cover="5"] { --cover: url("cover-5.webp"); }
+.talk[data-cover="6"] { --cover: url("cover-6.webp"); }
+.talk[data-cover="7"] { --cover: url("cover-7.webp"); }
+.talk[data-cover="8"] { --cover: url("cover-8.webp"); }
+.talk[data-cover="9"] { --cover: url("cover-9.webp"); }
+.talk[data-cover="10"] { --cover: url("cover-10.webp"); }
+.talk[data-cover="11"] { --cover: url("cover-11.webp"); }
+.talk[data-cover="12"] { --cover: url("cover-12.webp"); }
+.talk[data-cover="13"] { --cover: url("cover-13.webp"); }
+.talk[data-cover="14"] { --cover: url("cover-14.webp"); }
+.talk[data-cover="15"] { --cover: url("cover-15.webp"); }
+.talk[data-cover="16"] { --cover: url("cover-16.webp"); }
+.talk[data-cover="17"] { --cover: url("cover-17.webp"); }
+.talk[data-cover="18"] { --cover: url("cover-18.webp"); }
+.talk[data-cover="19"] { --cover: url("cover-19.webp"); }
+.talk[data-cover="20"] { --cover: url("cover-20.webp"); }
+.talk[data-cover="21"] { --cover: url("cover-21.webp"); }
+.talk[data-cover="22"] { --cover: url("cover-22.webp"); }
+.talk[data-cover="23"] { --cover: url("cover-23.webp"); }
+.talk[data-cover="24"] { --cover: url("cover-24.webp"); }
+.talk[data-cover="25"] { --cover: url("cover-25.webp"); }
+.talk[data-cover="26"] { --cover: url("cover-26.webp"); }
+.talk[data-cover="27"] { --cover: url("cover-27.webp"); }
+.talk[data-cover="28"] { --cover: url("cover-28.webp"); }
+.talk[data-cover="29"] { --cover: url("cover-29.webp"); }
+.talk[data-cover="30"] { --cover: url("cover-30.webp"); }
+.talk[data-cover="31"] { --cover: url("cover-31.webp"); }
+.talk[data-cover="32"] { --cover: url("cover-32.webp"); }
+.talk[data-cover="33"] { --cover: url("cover-33.webp"); }
+.talk[data-cover="34"] { --cover: url("cover-34.webp"); }
+.talk[data-cover="35"] { --cover: url("cover-35.webp"); }
 .thumb {
   width: 100%;
   aspect-ratio: 1.52;

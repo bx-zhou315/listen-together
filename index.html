@@ -286,13 +286,27 @@ ${needLocal(t)?(S.dl[t.id]?`<div class="offbox"><button class="btn" id="blocal">
 
 function isOn(t){return +au.dataset.id===t.id&&!au.paused}
 function rowIco(t){return isOn(t)?ICO.pause:(+au.dataset.id===t.id||!S.heard[t.id])?ICO.play:ICO.ok}
-function seriesCover(series){
-  let tone=0;
-  for(const character of series)tone=(tone*31+character.codePointAt(0))%6;
-  return tone;
+// Work oldest first so adding a new Sunday never changes the existing artwork.
+// The id ranks the candidates, excluding recent artwork in both date and series views.
+const coverCount=36
+function assignCovers(talks){
+  const recent=[],series=new Map()
+  for(const t of talks.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)){
+    const same=series.get(t.series)||[]
+    let seed=Math.imul(t.id^0x7e15,2654435761)>>>0
+    const scores=Array.from({length:coverCount},(_,i)=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0
+      return seed/4294967296 - (recent.includes(i)?100:0) - (same.includes(i)?2:0)
+    })
+    t.cover=scores.indexOf(Math.max(...scores))
+    recent.unshift(t.cover);if(recent.length>29)recent.pop()
+    same.unshift(t.cover);if(same.length>12)same.pop()
+    series.set(t.series,same)
+  }
 }
+assignCovers(TALKS)
 function row(t){const p=pct(t),heard=S.heard[t.id];
-  return `<button class="talk${heard?' heard':''}${S.cur===t.id?' cur':''}${isOn(t)?' on':''}" data-id="${t.id}" data-series-cover="${seriesCover(t.series)}" aria-label="${isOn(t)?'暂停':'播放'}：${esc(t.title)}"><span class="thumb" aria-hidden="true"><span class="ic">${rowIco(t)}</span></span><span class="tx"><span class="t">${esc(t.title)}${t.type!=='SC'?'<span class="tag">专题</span>':''}</span><span class="m">
+  return `<button class="talk${heard?' heard':''}${S.cur===t.id?' cur':''}${isOn(t)?' on':''}" data-id="${t.id}" data-cover="${t.cover??0}" aria-label="${isOn(t)?'暂停':'播放'}：${esc(t.title)}"><span class="thumb" aria-hidden="true"><span class="ic">${rowIco(t)}</span></span><span class="tx"><span class="t">${esc(t.title)}${t.type!=='SC'?'<span class="tag">专题</span>':''}</span><span class="m">
   <span class="talk-detail">${t.ref?`<span class="scripture-ref">${esc(t.ref)}</span>`:''}${t.dur?`<span class="duration">${mins(t)}</span>`:''}</span>
   <span class="talk-detail"><span>${dzh(t.date)}</span>${t.speaker?`<span>${esc(t.speaker)}</span>`:''}</span>
 </span>${p>0.02&&!heard?`<span class="pg"><i style="width:${p*100}%"></i></span>`:''}</span>${heard?'<span class="badge">听完</span>':''}<span class="talk-chevron" aria-hidden="true"></span></button>`}
@@ -605,6 +619,7 @@ function acceptFeed(rows,saveFeed=true){
  if(!uniq.size)return false
  for(const t of TALKS)byId.delete(t.id)
  TALKS.splice(0,TALKS.length,...uniq.values())
+ assignCovers(TALKS)
  for(const t of TALKS)byId.set(t.id,t)
  sorted.splice(0,sorted.length,...TALKS.slice().sort((a,b)=>b.date.localeCompare(a.date)))
  if(saveFeed)try{localStorage.setItem(feedKey,JSON.stringify(rows))}catch{}
