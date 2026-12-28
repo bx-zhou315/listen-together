@@ -13,8 +13,8 @@ jobs:
       matrix:
         include:
           - {app: PrayerAtlas, os: ubuntu-latest, target: android}
-          - {app: PrayerAtlas, os: macos-26, target: ios}
-          - {app: ListenTogether, os: macos-26, target: ios}
+          - {app: PrayerAtlas, os: macos-latest, target: ios}
+          - {app: ListenTogether, os: macos-latest, target: ios}
     runs-on: ${{ matrix.os }}
     env:
       APP: ${{ matrix.app }}
@@ -37,19 +37,9 @@ jobs:
           mkdir -p mobile/www
           if [ "$APP" = "PrayerAtlas" ]; then
             cd mobile
-            curl -fsSL --retry 2 https://prayer-atlas-demo.timelyaloes2.chatgpt.site/ -o www/index.html
-            curl -fsSL --retry 2 https://prayer-atlas-demo.timelyaloes2.chatgpt.site/app512.png -o icon.png
-            python3 - <<'PY'
-          import hashlib,pathlib
-          for name,expected in [('www/index.html','98a0ffb8fb09578a46cdd847e7f490190aec03b4cd949f31e0170b35e29c94e7'),('icon.png','95e9a06a2c4544b1e2419d7e38665e515b8cb6e750cd9e373fd4ab8c6f6ea776')]:
-              path=pathlib.Path(name)
-              print(name,hashlib.sha256(path.read_bytes()).hexdigest())
-              assert hashlib.sha256(path.read_bytes()).hexdigest()==expected
-          path=pathlib.Path('www/index.html')
-          import re
-          s=path.read_text().replace('standalone:!0,enablePwa:!0','standalone:!0,enablePwa:!1')
-          path.write_text(re.sub('<link [^>]+>', '', s))
-          PY
+            curl -fsSL --retry 2 https://prayer-atlas-demo.timelyaloes2.chatgpt.site/install/prayer-demo.zip -o demo.zip
+            echo 'c1d56368b13ae2bad030147181e77308fdcb289e64de8b4a520a802e04a70ecc  demo.zip' | shasum -a 256 -c -
+            unzip -q demo.zip
             echo '{"appId":"uk.beixian.prayeratlas.demo","appName":"Prayer Atlas Demo","webDir":"www"}' > capacitor.config.json
           else
             cp -R index.html scripture.js scripture-copyright.html occ-bible.json assets latest.json icon-*.png manifest.webmanifest mobile/www/
