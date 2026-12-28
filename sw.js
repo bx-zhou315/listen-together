@@ -1,6 +1,6 @@
 // Only this project's app shell. Never intercept audio, ranges, API calls or other Pages apps.
-const prefix='tongting-shell-',key=prefix+'20261228-player-4'
-const files=['./','index.html','scripture.js','assets/editorial.css?v=ae4230a6','manifest.webmanifest','assets/reading.woff2','icon-180.png','icon-192.png','icon-512.png',
+const prefix='tongting-shell-',key=prefix+'20261228-player-5'
+const files=['./','index.html','scripture.js','assets/editorial.css?v=4a016b0a','manifest.webmanifest','assets/reading.woff2','icon-180.png','icon-192.png','icon-512.png',
  ...['hero-lily-collage','olive-branch-wide','olive-branch-small','gold-brushstroke','paper',...Array.from({length:36},(_,i)=>'cover-'+i)].map(x=>'assets/'+x+'.webp')]
 const absolute=f=>new URL(f,self.registration.scope).href
 const urls=new Map([...files,'occ-bible.json'].map(f=>[absolute(f).split('?')[0],absolute(f)]))

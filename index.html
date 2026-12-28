@@ -150,7 +150,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .wrap{padding-top:32px;gap:20px}
 }
 </style>
-<link rel="stylesheet" href="assets/editorial.css?v=ae4230a6">
+<link rel="stylesheet" href="assets/editorial.css?v=4a016b0a">
 <meta name="theme-color" content="#fcf8ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="同听一道"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png">
 <meta name="color-scheme" content="only light">
 <style>
@@ -259,15 +259,12 @@ ${t.ref?`<p class="scripture-ref">${esc(t.ref)}</p>`:''}<p class="talk-meta">${[
 ${notice(t)}<div class="ctrl"><button class="skip" id="back15" aria-label="后退15秒">${ICO.skip}<span>退15秒</span></button><button class="btn play" id="bplay">${on?(connecting&&!net?'连接中…':'暂停'):at>0?'继续听':'播放'}</button><button class="skip fwd" id="fwd15" aria-label="前进15秒">${ICO.skip}<span>进15秒</span></button></div>
 <div class="play-settings"><button id="bprev" ${pv?'':'disabled'}>上一篇</button>
   <label class="speed">倍速 <select id="rate">${[0.5,0.75,1,1.25,1.5].map(r=>`<option value="${r}" ${S.rate===r?'selected':''}>${r}×</option>`).join('')}</select></label>
-  <select id="play-mode" aria-label="播放模式">
-    ${S.mode==='stop'?'<option value="stop" disabled selected>播完停止</option>':''}
-    ${PLAY_MODES.map(([value,label])=>`<option value="${value}" ${value===S.mode?'selected':''}>${label}</option>`).join('')}
-  </select><button id="bnext" ${nx?'':'disabled'}>下一篇</button></div>
+  <button id="bnext" ${nx?'':'disabled'}>下一篇</button></div>
 <p class="status" id="st" role="status"></p>
 ${t.id>0?`<div class="player-actions">
 ${t.ref?'<button id="bps">经文</button>':''}
 ${t.sheet?`<a href="${esc(t.sheet)}" target="_blank" rel="noopener">讲义</a>`:''}
-<a id="bdl" href="${mp3(t)}" target="_blank" rel="noopener">${S.dl[t.id]?'再次下载':'下载'}${mb(t)?`<small>${mb(t)}</small>`:''}</a></div>
+<a id="bdl" href="${mp3(t)}" target="_blank" rel="noopener" aria-label="下载录音 ${mb(t)}">${S.dl[t.id]?'再次下载':'下载'}</a></div>
 ${needLocal(t)?(S.dl[t.id]?`<div class="offbox"><button class="btn" id="blocal">${ICO.folder}没网？选手机里下载好的录音来播</button><p class="note">点上面的按钮，在手机的「下载」文件夹里选 <b class="code">${esc(t.file)}</b>，就能接着听，进度和听道记录照常保存。</p></div>`:`<div class="offbox"><p class="note">这一篇还没下载，没网的时候听不了。有网时点「下载」，以后没网也能听。</p></div>`):''}`:''}
 </section>`}
 
@@ -309,7 +306,7 @@ function body(){
 <div id="res" class="group">${timeRes()}</div>`}
   if(tab==='me'){const recent=recentIds().slice(0,3).map(id=>byId.get(id)),heard=Object.keys(S.heard).length,dl=Object.keys(S.dl).filter(id=>byId.has(+id)).length;
     return `<div class="group"><h3 class="sprig-heading">最近听过</h3>${recent.length?rows(recent):'<p class="muted">还没有听道记录。点一篇开始听，就会记在这里。</p>'}</div>
-<div class="settings">${link('go-log','听道记录',heard?`听完 ${heard} 篇`:'')}${link('go-dl','下载过的讲道',dl?`${dl} 篇`:'')}${link('go-size','字号',zoomName())}${link('bguide','锁屏后不停播')}${link('go-about','关于和版权')}</div>`}
+<div class="settings">${link('go-log','听道记录',heard?`听完 ${heard} 篇`:'')}${link('go-dl','下载过的讲道',dl?`${dl} 篇`:'')}${link('go-size','字号',zoomName())}<label class="set"><span>播放模式</span>${modeSelect()}</label>${link('bguide','锁屏后不停播')}${link('go-about','关于和版权')}</div>`}
   if(tab==='dl'){const list=Object.keys(S.dl).map(id=>byId.get(+id)).filter(Boolean).sort((a,b)=>S.dl[b.id]-S.dl[a.id]);
     const total=list.reduce((n,t)=>n+(t.dur||0)*12015,0);
     if(!list.length)return `<section class="panel"><h2>还没有下载过讲道</h2><p>在「收听」页的播放卡片里点「下载」，下载的讲道会列在这里。没网的时候，在这里点一篇，再点「没网？选手机里下载好的录音来播」就能听。</p></section>`;
@@ -446,6 +443,10 @@ function header(){
   return `<header class="hd"><img class="brand-art" src="assets/hero-lily-collage.webp" width="845" height="527" alt="" fetchpriority="high"><p class="eyebrow">ST HELEN'S · 福音之家</p><h1><span>${TITLES[tab]}</span></h1>${sizeButton('size')}</header>`}
 function guideButton(){return `<button class="glink${bgHint?' hint':''}" id="bguide">${ICO.lock}锁屏后老是停？查看设置</button>`}
 function recentIds(){return [...new Set(S.log.map(l=>l.id))].filter(id=>byId.has(id))}
+const modeSelect=()=>`<select id="play-mode" aria-label="播放模式">
+    ${S.mode==='stop'?'<option value="stop" disabled selected>播完停止</option>':''}
+    ${PLAY_MODES.map(([value,label])=>`<option value="${value}" ${value===S.mode?'selected':''}>${label}</option>`).join('')}
+  </select>`;
 function resumeList(){const ids=recentIds().filter(id=>id!==cur().id),open=ids.filter(id=>!S.heard[id]&&pct(byId.get(id))>.01),list=(open.length?open:ids).slice(0,5);
   return list.length?`<div class="group"><h3 class="sprig-heading">${open.length?'没听完的':'最近听过'}</h3>${rows(list.map(id=>byId.get(id)))}</div>`:''}
 function nextOf(t){if(!t||t.id<0||t.series==='单篇讲道')return null;const ser=sorted.filter(x=>x.series===t.series).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);const i=ser.findIndex(x=>x.id===t.id);return i>=0?ser[i+1]||null:null}
