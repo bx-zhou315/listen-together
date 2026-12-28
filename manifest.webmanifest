@@ -1,6 +1,6 @@
 {
  "id":"./","name":"同听一道 · 福音之家讲道","short_name":"同听一道","lang":"zh-CN",
  "scope":"./","start_url":"./","display":"standalone",
- "theme_color":"#06473f","background_color":"#faf7ef",
+ "theme_color":"#fcf8ef","background_color":"#fcf8ef",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
 }
