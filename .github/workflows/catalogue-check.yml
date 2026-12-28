@@ -1,0 +1,17 @@
+name: Check catalogue
+on:
+  push:
+    branches: [mobile/church-demo-builds]
+    paths: ['.github/workflows/catalogue-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 update.py
+      - run: git diff --stat -- latest.json
