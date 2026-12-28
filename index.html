@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-@font-face{font-family:"LXGW WenKai";src:url(assets/reading.woff) format("woff");font-display:swap}
+@font-face{font-family:"LXGW WenKai";src:url(assets/reading.woff2) format("woff2");font-display:swap}
 /* Warm paper and sage, with the listening controls as the visual focus. */
 :root{
   --bg:#f5f1e8; --paper:#fffcf5; --ink:#25352c; --muted:#4e5b50; --rule:#d6dbcf; --soft:#e8ede2;
@@ -59,18 +59,13 @@ a{color:var(--accent)}
 .seek{width:100%;accent-color:var(--accent);height:48px;margin:0}
 .times{display:flex;justify-content:space-between;font-family:var(--f-num);font-size:1.0625rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.status{font-size:1.0625rem;color:var(--muted)}
 .glink{display:flex;align-items:center;gap:8px;width:100%;border:1px dashed var(--control);background:var(--soft);color:var(--accent);border-radius:14px;padding:10px 14px;min-height:48px;font:inherit;font-size:1.125rem;cursor:pointer;text-align:left}.glink svg{width:20px;height:20px;flex-shrink:0}.glink.hint{border-style:solid;border-color:var(--gold);background:var(--soft);color:var(--ink)}
 .gsteps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px;line-height:1.8}.gsteps b{font-weight:400;color:var(--accent)}.gpath{display:inline;background:var(--soft);border-radius:6px;padding:1px 6px}
 .bchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.bchips button{font:inherit;font-size:1rem;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:48px;cursor:pointer}.bchips button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .gtip{background:var(--soft);border-left:4px solid var(--gold);border-radius:12px;padding:10px 14px;line-height:1.8}
 .offbox{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:14px;padding:12px}.offbox .btn{width:100%}
-.status.err{color:var(--error)}
 
 /* tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border:1px solid var(--rule);border-radius:13px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:var(--shadow)}
-.tab{border:1px solid transparent;background:transparent;border-radius:9px;min-height:52px;padding:5px 1px;font-size:1.125rem;line-height:1.32;color:var(--muted);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--paper);border-color:var(--control);color:var(--accent);box-shadow:var(--shadow)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--rule);background:var(--paper);border-radius:999px;min-height:48px;padding:4px 12px;font-size:1.125rem;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -93,12 +88,7 @@ a{color:var(--accent)}
 .badge{grid-column:2;justify-self:start;font-size:.9375rem;color:var(--done);border:1px solid var(--done);border-radius:6px;padding:0 6px;white-space:nowrap}
 .panel{background:var(--paper);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
 .note{font-size:1rem;color:var(--muted)}
-.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat div{background:var(--paper);border-radius:16px;padding:12px;box-shadow:var(--shadow);text-align:center}
-.stat b{display:block;font-family:var(--f-num);font-size:1.7rem;font-weight:600;color:var(--accent)}
-.stat span{font-size:.85rem;color:var(--muted)}
 .search{width:100%;box-sizing:border-box;min-height:54px;font:inherit;font-size:1.125rem;border:1px solid var(--control);border-radius:11px;background:var(--paper);color:var(--ink);padding:8px 16px}
-.sbar{display:flex;gap:8px;align-items:stretch}.sbar .search{flex:1;min-width:0}.sbtn{flex-shrink:0;min-height:54px;padding:0 12px}
 .search::placeholder{color:var(--muted);opacity:1}
 .tag{font-size:.75rem;color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .more{align-self:center}
@@ -108,14 +98,9 @@ a{color:var(--accent)}
 .code{font-family:var(--f-num);font-weight:600;color:var(--ink)}
 .rm{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;padding:8px;min-height:44px;text-decoration:underline}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--control);border-radius:11px;background:var(--paper)}
-.seg2 button:first-child{border-radius:10px 0 0 10px}.seg2 button:last-child{border-radius:0 10px 10px 0}
-.seg2 button{border:0;background:transparent;min-height:52px;font-size:1.125rem;color:var(--muted);cursor:pointer}
-.seg2 button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .talk.on .ic{background:var(--accent);color:var(--accent-ink)}
 .reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .rbar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--rule)}
-.rsize{display:flex;gap:6px}.rsize .btn{min-width:48px;padding-inline:8px;font-family:var(--f-num)}
 .rbody{max-width:680px;margin:0 auto;background:var(--paper);box-shadow:var(--shadow);border-radius:20px;margin-block:16px 40px;padding:24px 22px 28px;display:flex;flex-direction:column;gap:12px;line-height:1.85;margin-inline:max(16px,env(safe-area-inset-left,0px))}
 @media (min-width:720px){.rbody{margin-inline:auto}}
 .rbody .lab{font-size:.75em;color:var(--gold);letter-spacing:.12em}
@@ -133,14 +118,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lily .an{fill:var(--gold)}
 .lily .lf{fill:var(--leaf);opacity:.85}.lily .lv{fill:none;stroke:var(--leaf-dark);stroke-width:.6;opacity:.6}
 .lily .st{fill:none;stroke:var(--leaf-dark);stroke-width:2;stroke-linecap:round}
-.hd{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 0 13px;border-top:1px solid var(--control);border-bottom:1px solid var(--rule)}
-.zbar{display:inline-flex;flex-wrap:wrap;max-width:100%;align-self:flex-start;align-items:stretch;margin-top:6px;background:var(--paper);border:1px solid var(--control);border-radius:10px;overflow:hidden}
-.zbar button{border:0;background:transparent;min-width:48px;min-height:50px;padding:3px 5px;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.zbar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.zbar button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .hd h1{font-size:2.375rem;letter-spacing:.08em;line-height:1.2}
 .eyebrow{font-family:var(--f-num);font-size:.875rem;letter-spacing:.10em;color:var(--gold)}
-.hd>h1,.hd>.eyebrow{position:relative;padding-right:92px}
 .now .muted{font-size:1.125rem}
 .rbody .sprig{width:72px;opacity:.65;align-self:flex-end;margin:-8px -4px -28px 0}
 .vs{display:flex;flex-direction:column;gap:6px}
@@ -164,30 +143,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .zoom button{border:1.5px solid var(--rule);background:var(--paper);border-radius:10px;min-height:40px;min-width:46px;padding:2px 10px;cursor:pointer;color:var(--muted);font-size:.9rem}
 .zoom button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ctrl .nav{flex-direction:column;gap:2px;font-size:1.125rem}.ctrl .nav svg{width:20px;height:20px}.ctrl .nav:disabled{background:var(--soft);color:var(--muted);border-color:var(--rule);cursor:default}
-.foot{display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:var(--muted)}
 @container (max-width:20rem){
   .ctrl .play{flex-direction:column;gap:2px}
 }
-@media (max-height:440px){.tabs{position:static}}
 @media (min-width:600px){
   .wrap{padding-top:32px;gap:20px}
-  .hd{padding-top:20px}
-  .hd h1{font-size:2.625rem}
 }
 </style>
-<link rel="stylesheet" href="assets/editorial.css?v=d06708ea">
+<link rel="stylesheet" href="assets/editorial.css?v=ae4230a6">
 <meta name="theme-color" content="#fcf8ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="同听一道"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png">
 <meta name="color-scheme" content="only light">
 <style>
 :root { color-scheme: only light; }
-.play-settings { gap: 10px clamp(18px,5vw,26px); margin-block: 5px; font-size: 1.0625rem; }
-.play-settings .speed { gap: 8px; }
-.play-settings select { box-sizing: border-box; min-height: 44px; padding-inline: 7px 18px; border-color: var(--paper-edge); background-position: right 10px center, right 6px center; }
-@media (forced-colors: none) { .play-settings .speed select { inline-size: 4em; } }
 </style></head><body><div class="wrap" id="app"></div>
 <div id="minibox"></div>
+<nav id="nav" class="nav" aria-label="导航"></nav>
 <audio id="au" preload="none"></audio>
-<div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-label="讲义"></div>
+<div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-label="经文"></div>
+<div id="sheet" class="sheet" hidden></div>
 <input type="file" id="localf" accept="audio/*,.mp3" hidden>
 <script src="scripture.js"></script>
 <script>
@@ -245,44 +218,62 @@ const ICO={lock:'<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 
  book:'<svg viewBox="0 0 24 24"><path d="M4 4.5C6.5 3.5 9.5 3.5 12 5c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 5v14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg>',
  next:'<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg>',
- ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+ skip:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A11.5 11.5 0 1 1 4.5 16"/><path d="M7 3.5v6.3h6.3"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const byId=new Map(TALKS.map(t=>[t.id,t]));
 const sorted=TALKS.slice().sort((a,b)=>b.date.localeCompare(a.date));
-let zoomOpen=false;
 let selMode=false,confirmDel=false;const sel=new Set();
-let tab='now',sub='time',book=null,year=null,q='',shown=30;
+let tab='now',book='',year=null,shown=30;
+const qs={cat:'',log:''};
+// net: '' | 'slow' (buffering) | 'retry' (reconnecting). Rendered with the player so a redraw never hides it.
+let net='',connecting=false,dragging=false;
 const au=$('#au');
 
 function cur(){return byId.get(S.cur)||sorted[0]}
 function pct(t){const p=S.pos[t.id];return p&&p.d?Math.min(1,p.t/p.d):0}
-function logListen(t){if(t.id<0)return;const today=new Date().toISOString().slice(0,10);const last=S.log[0];if(!last||last.id!==t.id||last.day!==today){S.log.unshift({id:t.id,day:today});S.log=S.log.slice(0,300)}save()}
+// The listener's own calendar day, not UTC: before 08:00 in China UTC is still yesterday.
+function localDay(){const n=new Date();return [n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-')}
+function logListen(t){if(t.id<0)return;const today=localDay();const last=S.log[0];if(!last||last.id!==t.id||last.day!==today){S.log.unshift({id:t.id,day:today});S.log=S.log.slice(0,300)}save()}
 
 let failId=0;
 function needLocal(t){return navigator.onLine===false||failId===t.id||(!!au.dataset.local&&+au.dataset.id===t.id)}
-function nowCard(){const t=cur();if(!t)return'';const p=S.pos[t.id]||{};const playing=!au.paused&&au.dataset.id==t.id;
-  const info=[t.ref,t.speaker,dzh(t.date)].filter(Boolean);
-  return `<section class="now" aria-labelledby="sermon-title"><div class="now-heading"><h2 id="sermon-title">${esc(t.title)}</h2>
-<div class="talk-meta">${info.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
-<div class="timeline"><input class="seek" id="seek" type="range" style="--progress:${Math.min(100,100*(p.t||0)/(p.d||t.dur||1))}%" min="0" max="${Math.round(p.d||t.dur||0)}" value="${Math.round(p.t||0)}" step="1" aria-label="播放进度">
-<div class="times"><span id="tcur">${fmt(p.t)}</span><span id="tdur">${p.d?fmt(p.d):(t.dur?fmt(t.dur):'--:--')}</span></div></div>
-${(()=>{const pv=prevOf(t),nx=nextOf(t)||nextAny(t);return `<div class="ctrl"><button class="btn ghost nav" id="bprev" ${pv?'':'disabled'} aria-label="上一篇">${ICO.prev}<span>上一篇</span></button><button class="btn play" id="bplay">${playing?ICO.pause+'暂停':ICO.play+(p.t>0?'继续听':'播放')}</button><button class="btn ghost nav" id="bnext" ${nx?'':'disabled'} aria-label="下一篇">${ICO.next}<span>下一篇</span></button></div>`})()}
-<div class="play-settings">
+function spot(t){return +au.dataset.id===t.id&&au.readyState?(pending?.at??au.currentTime):S.pos[t.id]?.t||0}
+function span(t){return S.pos[t.id]?.d||t.dur||0}
+function left(at,d){return d?'还剩 '+fmt(Math.max(0,d-at)):'--:--'}
+function notice(t){
+  const at=S.pos[t.id]?.t||0,kept=at>5?`位置已记住：${fmt(at)}`:'';
+  let text='';
+  if(net&&+au.dataset.id===t.id)text=net==='slow'?'网络有点慢，请稍等。':navigator.onLine===false?'手机现在没有网络，连上后会接着放。':'网络断了，正在重新连接。';
+  else if(failId===t.id)text=S.dl[t.id]?'没能在线播放。这一篇下载过，可以点下面的按钮选手机里的录音。':'没能播放，请检查网络后再试。';
+  if(!text)return '';
+  return `<div class="notice" role="status"><p>${text}${kept}</p>${net==='slow'?'':'<button id="retry">重试</button>'}</div>`}
+function newTalk(){const t=sorted[0];if(!t||t.id===cur()?.id||S.heard[t.id]||S.pos[t.id]||S.log.some(l=>l.id===t.id))return'';
+  if(Date.now()-new Date(t.date+'T00:00:00').getTime()>28*864e5)return'';
+  return `<button class="new-talk" id="bnew" data-new="${t.id}" aria-label="播放新讲道：${esc(t.title)}"><i>新</i><span>${esc(t.title)}</span><b>播放</b></button>`}
+function nowCard(){const t=cur();if(!t)return'';const at=spot(t),d=span(t),on=isOn(t);
+  const pv=prevOf(t),nx=nextOf(t)||nextAny(t);
+  return newTalk()+`<section class="now" aria-labelledby="sermon-title"><h2 id="sermon-title">${esc(t.title)}</h2>
+${t.ref?`<p class="scripture-ref">${esc(t.ref)}</p>`:''}<p class="talk-meta">${[t.speaker,dzh(t.date)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>
+<div class="timeline"><input class="seek" id="seek" type="range" style="--progress:${d?Math.min(100,100*at/d):0}%" min="0" max="${Math.round(d)}" value="${Math.round(at)}" step="1" aria-label="播放进度" aria-valuetext="${fmt(at)}">
+<div class="times"><span id="tcur">${fmt(at)}</span><span id="tdur">${left(at,d)}</span></div></div>
+${notice(t)}<div class="ctrl"><button class="skip" id="back15" aria-label="后退15秒">${ICO.skip}<span>退15秒</span></button><button class="btn play" id="bplay">${on?(connecting&&!net?'连接中…':'暂停'):at>0?'继续听':'播放'}</button><button class="skip fwd" id="fwd15" aria-label="前进15秒">${ICO.skip}<span>进15秒</span></button></div>
+<div class="play-settings"><button id="bprev" ${pv?'':'disabled'}>上一篇</button>
   <label class="speed">倍速 <select id="rate">${[0.5,0.75,1,1.25,1.5].map(r=>`<option value="${r}" ${S.rate===r?'selected':''}>${r}×</option>`).join('')}</select></label>
   <select id="play-mode" aria-label="播放模式">
     ${S.mode==='stop'?'<option value="stop" disabled selected>播完停止</option>':''}
     ${PLAY_MODES.map(([value,label])=>`<option value="${value}" ${value===S.mode?'selected':''}>${label}</option>`).join('')}
-  </select>
-</div>
+  </select><button id="bnext" ${nx?'':'disabled'}>下一篇</button></div>
 <p class="status" id="st" role="status"></p>
 ${t.id>0?`<div class="player-actions">
-<a class="btn ghost" id="bdl" href="${mp3(t)}" target="_blank" rel="noopener" aria-label="${S.dl[t.id]?'已下载':'下载到手机'} ${mb(t)||''}">${S.dl[t.id]?ICO.ok:ICO.dl}<span>${S.dl[t.id]?'已下载':'下载'}</span>${mb(t)?`<small class="dl">约 ${mb(t)}</small>`:''}</a>
-${t.ref?`<button class="btn ghost" id="bps">${ICO.book}<span>经文</span></button>`:''}
-${t.sheet?`<a class="btn ghost" href="${esc(t.sheet)}" target="_blank" rel="noopener">${ICO.doc}<span>讲义</span></a>`:''}</div>
+${t.ref?'<button id="bps">经文</button>':''}
+${t.sheet?`<a href="${esc(t.sheet)}" target="_blank" rel="noopener">讲义</a>`:''}
+<a id="bdl" href="${mp3(t)}" target="_blank" rel="noopener">${S.dl[t.id]?'再次下载':'下载'}${mb(t)?`<small>${mb(t)}</small>`:''}</a></div>
 ${needLocal(t)?(S.dl[t.id]?`<div class="offbox"><button class="btn" id="blocal">${ICO.folder}没网？选手机里下载好的录音来播</button><p class="note">点上面的按钮，在手机的「下载」文件夹里选 <b class="code">${esc(t.file)}</b>，就能接着听，进度和听道记录照常保存。</p></div>`:`<div class="offbox"><p class="note">这一篇还没下载，没网的时候听不了。有网时点「下载」，以后没网也能听。</p></div>`):''}`:''}
 </section>`}
 
-function isOn(t){return +au.dataset.id===t.id&&!au.paused}
-function rowIco(t){return isOn(t)?ICO.pause:(+au.dataset.id===t.id||!S.heard[t.id])?ICO.play:ICO.ok}
+function isOn(t){return +au.dataset.id===t.id&&failId!==t.id&&(!au.paused||(!!net&&!userPaused))}
+function rowState(t){const p=pct(t);
+  return isOn(t)?'<em>正在播放</em>':S.heard[t.id]?'<em>听完</em>':p>.01?`<em>剩 ${Math.max(1,Math.round(span(t)*(1-p)/60))} 分钟</em>`:t.dur?`<span>${mins(t)}</span>`:''}
 // Work oldest first so adding a new Sunday never changes the existing artwork.
 // The id ranks the candidates, excluding recent artwork in both date and series views.
 const coverCount=36
@@ -302,157 +293,216 @@ function assignCovers(talks){
   }
 }
 assignCovers(TALKS)
-function row(t){const p=pct(t),heard=S.heard[t.id];
-  return `<button class="talk${heard?' heard':''}${S.cur===t.id?' cur':''}${isOn(t)?' on':''}" data-id="${t.id}" data-cover="${t.cover??0}" aria-label="${isOn(t)?'暂停':'播放'}：${esc(t.title)}"><span class="thumb" aria-hidden="true"><span class="ic">${rowIco(t)}</span></span><span class="tx"><span class="t">${esc(t.title)}${t.type!=='SC'?'<span class="tag">专题</span>':''}</span><span class="m">
-  <span class="talk-detail">${t.ref?`<span class="scripture-ref">${esc(t.ref)}</span>`:''}${t.dur?`<span class="duration">${mins(t)}</span>`:''}</span>
-  <span class="talk-detail"><span>${dzh(t.date)}</span>${t.speaker?`<span>${esc(t.speaker)}</span>`:''}</span>
-</span>${p>0.02&&!heard?`<span class="pg"><i style="width:${p*100}%"></i></span>`:''}</span>${heard?'<span class="badge">听完</span>':''}<span class="talk-chevron" aria-hidden="true"></span></button>`}
+function row(t,dated){
+  return `<button class="talk${S.cur===t.id?' cur':''}${isOn(t)?' on':''}" data-id="${t.id}" data-cover="${t.cover??0}"><span class="thumb" aria-hidden="true"></span><span class="tx"><span class="t">${esc(t.title)}${t.type!=='SC'?'<span class="tag">专题</span>':''}</span>
+<span class="m">${t.ref?`<span class="scripture-ref">${esc(t.ref)}</span>`:''}<span class="row-state">${rowState(t)}</span></span>${dated?`<span class="m"><span>${dzh(t.date)}</span>${t.speaker?`<span>${esc(t.speaker)}</span>`:''}</span>`:''}</span></button>`}
+const rows=(list,dated)=>`<div class="list">${list.map(t=>row(t,dated)).join('')}</div>`;
 
+const searchBox=(key,hint,label)=>`<input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${hint}" value="${esc(qs[key])}" aria-label="${label}">`;
+const link=(id,label,value='')=>`<button class="set" id="${id}"><span>${label}</span><span>${value} ›</span></button>`;
 function body(){
-  if(tab==='now')return nowCard()+(bgHint?guideButton():'')+recentMini();
-  if(tab==='cat'&&sub==='time'){const years=[...new Set(sorted.map(t=>t.date.slice(0,4)))];
-    return `<div class="sbar"><input class="search" id="q" type="search" placeholder="题目、经文、系列" value="${esc(q)}" aria-label="搜索讲道"><button class="btn sbtn" id="qgo">搜索</button></div>
-<div class="chips"><button class="chip" data-year="" aria-pressed="${!year}">全部<small>${sorted.length}</small></button>${years.map(y=>`<button class="chip" data-year="${y}" aria-pressed="${year===y}">${y}年<small>${sorted.filter(t=>t.date.startsWith(y)).length}</small></button>`).join('')}</div>
-<div id="res">${timeRes()}</div>`}
-  if(tab==='cat'){const books=[...new Set(sorted.map(t=>t.book))].sort((a,b)=>bookIdx(a)-bookIdx(b));if(!book||!books.includes(book))book=books[0];
-    return `<div class="chips">${books.map(b=>`<button class="chip" data-book="${esc(b)}" aria-pressed="${b===book}">${esc(b)}<small>${sorted.filter(t=>t.book===b).length}</small></button>`).join('')}</div>
-${groupBySeries(sorted.filter(t=>t.book===book).sort((a,b)=>a.date.localeCompare(b.date)))}`}
+  if(tab==='now')return nowCard()+(bgHint?guideButton():'')+resumeList();
+  if(tab==='cat')return searchBox('cat','题目、讲员，或「太13」','搜索讲道')+`<div id="res" class="group">${findRes()}</div>`;
+  if(tab==='book')return groupBySeries(sorted.filter(t=>t.book===book).sort((a,b)=>a.date.localeCompare(b.date)));
+  if(tab==='all'){const years=[...new Set(sorted.map(t=>t.date.slice(0,4)))];
+    return `<div class="chips"><button class="chip" data-year="" aria-pressed="${!year}">全部<small>${sorted.length}</small></button>${years.map(y=>`<button class="chip" data-year="${y}" aria-pressed="${year===y}">${y}年<small>${sorted.filter(t=>t.date.startsWith(y)).length}</small></button>`).join('')}</div>
+<div id="res" class="group">${timeRes()}</div>`}
+  if(tab==='me'){const recent=recentIds().slice(0,3).map(id=>byId.get(id)),heard=Object.keys(S.heard).length,dl=Object.keys(S.dl).filter(id=>byId.has(+id)).length;
+    return `<div class="group"><h3 class="sprig-heading">最近听过</h3>${recent.length?rows(recent):'<p class="muted">还没有听道记录。点一篇开始听，就会记在这里。</p>'}</div>
+<div class="settings">${link('go-log','听道记录',heard?`听完 ${heard} 篇`:'')}${link('go-dl','下载过的讲道',dl?`${dl} 篇`:'')}${link('go-size','字号',zoomName())}${link('bguide','锁屏后不停播')}${link('go-about','关于和版权')}</div>`}
   if(tab==='dl'){const list=Object.keys(S.dl).map(id=>byId.get(+id)).filter(Boolean).sort((a,b)=>S.dl[b.id]-S.dl[a.id]);
     const total=list.reduce((n,t)=>n+(t.dur||0)*12015,0);
-    if(!list.length)return `<section class="panel"><h2>还没有下载的讲道</h2><p>在上面的播放卡片里点「下载」，下载的讲道会列在这里。没网的时候，在这里点一篇，再点「没网？选手机里下载好的录音来播」就能听。</p></section>`;
+    if(!list.length)return `<section class="panel"><h2>还没有下载过讲道</h2><p>在「收听」页的播放卡片里点「下载」，下载的讲道会列在这里。没网的时候，在这里点一篇，再点「没网？选手机里下载好的录音来播」就能听。</p></section>`;
     const nSel=list.filter(t=>sel.has(t.id)).length;
     return `<div class="dlbar"><p class="muted">共 ${list.length} 篇，约 ${Math.round(total/1e6)} MB</p>${selMode?`<div class="row"><button class="btn ghost sm2" id="selall">${nSel===list.length?'全不选':'全选'}</button><button class="btn sm2 warn" id="delsel" ${nSel?'':'disabled'}>移出所选（${nSel}）</button><button class="btn ghost sm2" id="seldone">完成</button></div>`:`<button class="btn ghost sm2" id="selon">选择</button>`}</div>
-${confirmDel?`<section class="confirm"><p>确定把这 ${nSel} 篇移出「已下载」列表吗？</p><p class="note">网页删不了手机里的文件。想腾出空间，请在手机的「文件管理」→「下载」里删除对应的录音（文件名见每篇下面）。</p><div class="row"><button class="btn warn" id="delyes">确定移出</button><button class="btn ghost" id="delno">取消</button></div></section>`:''}
+${confirmDel?`<section class="confirm"><p>确定把这 ${nSel} 篇移出这个列表吗？</p><p class="note">网页删不了手机里的文件。想腾出空间，请在手机的「文件管理」→「下载」里删除对应的录音（文件名见每篇下面）。</p><div class="row"><button class="btn warn" id="delyes">确定移出</button><button class="btn ghost" id="delno">取消</button></div></section>`:''}
 <div class="list">${list.map(t=>`<div class="dlitem${selMode&&sel.has(t.id)?' on':''}">${selMode?`<label class="ck"><input type="checkbox" data-sel="${t.id}" ${sel.has(t.id)?'checked':''} aria-label="选择 ${esc(t.title)}"><span></span></label>`:''}<div class="group">${row(t)}<span class="note">文件名 <span class="code">${esc(t.file)}</span> · 约 ${mb(t)}</span></div></div>`).join('')}</div>
-<p class="note">这里记录的是在本页点过「下载到手机」的讲道，网页看不到手机里的文件。下载没成功或者已经从手机里删掉的，可以点「选择」，勾选后移出列表。</p>`}
+<p class="note">这里记录的是在本页点过「下载」的讲道，网页看不到手机里的文件。下载没成功或者已经从手机里删掉的，可以点「选择」，勾选后移出列表。</p>`}
   const heardN=Object.keys(S.heard).length,days=new Set(S.log.map(l=>l.day)).size;
-  return `<div class="stat"><div><b>${heardN}</b><span>听完的讲道</span></div><div><b>${days}</b><span>听道的天数</span></div><div><b>${TALKS.length-heardN}</b><span>还没听完</span></div></div>
-${S.log.length?`<div class="sbar"><input class="search" id="q" type="search" placeholder="题目、经文、讲员" value="${esc(q)}" aria-label="搜索听道记录"><button class="btn sbtn" id="qgo">搜索</button></div>`:''}
-<div id="res">${logRes()}</div>
+  return `${S.log.length?`<p class="muted">听了 ${days} 天，听完 ${heardN} 篇</p>`+searchBox('log','题目、经文、讲员','搜索听道记录'):''}
+<div id="res" class="group">${logRes()}</div>
 <p class="note">听道记录只保存在这部手机的这个浏览器里。</p>`}
-const match=t=>{const k=q.trim();return !k||(t.title+t.ref+t.series+t.speaker+(t.book||'')).includes(k)};
-function timeRes(){const list=sorted.filter(t=>(!year||t.date.startsWith(year))&&match(t));
-  return list.length?`<div class="list">${list.slice(0,shown).map(row).join('')}</div>${list.length>shown?`<button class="btn ghost more" id="more">再显示 ${Math.min(30,list.length-shown)} 篇（还有 ${list.length-shown} 篇）</button>`:''}`:`<section class="panel"><p>没有找到相关的讲道，换个词试试。</p></section>`}
-function logRes(){if(!S.log.length)return `<section class="panel"><h2>还没有听道记录</h2><p>在「讲道分类」里点任意一篇开始听，听过的会按日期记在这里。</p></section>`;
-  const k=q.trim();let recent=S.log.map(l=>({l,t:byId.get(l.id)})).filter(x=>x.t&&match(x.t));if(!k)recent=recent.slice(0,60);
-  if(!recent.length)return `<section class="panel"><p>听道记录里没有找到相关的讲道，换个词试试。</p></section>`;
-  return `<div class="group">${[...new Set(recent.map(x=>x.l.day))].map(day=>`<h3>${dzh(day)}</h3><div class="list">${recent.filter(x=>x.l.day===day).map(x=>row(x.t)).join('')}</div>`).join('')}</div>`}
-function miniHTML(){const id=+au.dataset.id;if(tab==='now'||!id)return'';const t=byId.get(id);if(!t)return'';const on=!au.paused;
-  const status=on?'正在播放':au.ended?'已播完':failId===id?'播放失败':'已暂停';
+// Search accepts titles, speakers and series in any case, plus passages such as 太13, 马太 13 or 罗马书8章.
+const SHORT={'创':'创世记','出':'出埃及记','利':'利未记','民':'民数记','申':'申命记','书':'约书亚记','士':'士师记','得':'路得记','撒上':'撒母耳记上','撒下':'撒母耳记下','王上':'列王纪上','王下':'列王纪下','代上':'历代志上','代下':'历代志下','拉':'以斯拉记','尼':'尼希米记','斯':'以斯帖记','伯':'约伯记','诗':'诗篇','箴':'箴言','传':'传道书','歌':'雅歌','赛':'以赛亚书','耶':'耶利米书','哀':'耶利米哀歌','结':'以西结书','但':'但以理书','何':'何西阿书','珥':'约珥书','摩':'阿摩司书','俄':'俄巴底亚书','拿':'约拿书','弥':'弥迦书','鸿':'那鸿书','哈':'哈巴谷书','番':'西番雅书','该':'哈该书','亚':'撒迦利亚书','玛':'玛拉基书','太':'马太福音','可':'马可福音','路':'路加福音','约':'约翰福音','徒':'使徒行传','罗':'罗马书','林前':'哥林多前书','林后':'哥林多后书','加':'加拉太书','弗':'以弗所书','腓':'腓立比书','西':'歌罗西书','帖前':'帖撒罗尼迦前书','帖后':'帖撒罗尼迦后书','提前':'提摩太前书','提后':'提摩太后书','多':'提多书','门':'腓利门书','来':'希伯来书','雅':'雅各书','彼前':'彼得前书','彼后':'彼得后书','约壹':'约翰一书','约贰':'约翰二书','约叁':'约翰三书','犹':'犹大书','启':'启示录','马太':'马太福音','马可':'马可福音','路加':'路加福音','约翰':'约翰福音','约一':'约翰一书','约二':'约翰二书','约三':'约翰三书'};
+function inChapter(t,name,ch){
+  return t.ref.split(/[;；]/).some(part=>{
+    const m=part.trim().match(/^([^\d\s]+)\s*(\d+)?(?::\d+)?(?:\s*[-–—]\s*(?:(\d+):)?(\d+))?/);
+    if(!m)return false;
+    const b=m[1]==='出埃及'?'出埃及记':m[1];
+    if(b!==name&&!b.startsWith(name))return false;
+    const first=+(m[2]||1),last=+(m[3]||(part.includes(':')?first:m[4])||(m[2]?first:999));
+    return ch>=first&&ch<=last})}
+const match=(t,text)=>{const k=text.trim().toLowerCase().replace(/：/g,':');if(!k)return true;
+  const m=k.match(/^([^\d\s:]+)\s*(\d+)\s*(?:章|:.*)?$/);
+  if(m){const name=SHORT[m[1]]||m[1],hit=inChapter(t,name,+m[2]);if(hit||BOOKS.includes(name))return hit}
+  const hay=(t.title+' '+t.ref+' '+t.series+' '+t.speaker+' '+t.book).toLowerCase();
+  return k.split(/\s+/).every(w=>hay.includes(SHORT[w]&&w.length>1?SHORT[w]:w))};
+const none='<p class="muted">没有找到相关的讲道，换个词试试，例如「马太福音」。</p>';
+function findRes(){
+  if(qs.cat.trim()){const list=sorted.filter(t=>match(t,qs.cat));
+    return list.length?`<p class="muted" role="status">找到 ${list.length} 篇</p>${rows(list.slice(0,shown),true)}${moreButton(list)}`:none}
+  const books=[...new Set(sorted.map(t=>t.book))].sort((a,b)=>bookIdx(a)-bookIdx(b)),nt=bookIdx('马太福音');
+  const grid=(title,list)=>list.length?`<div class="group"><h3>${title}</h3><div class="books">${list.map(b=>`<button data-book="${esc(b)}">${esc(b)}<small>${sorted.filter(t=>t.book===b).length} 篇</small></button>`).join('')}</div></div>`:'';
+  return `<div class="group"><h3>最新</h3>${rows(sorted.slice(0,3))}<button class="set" id="go-all"><span>全部讲道，按时间排列</span><span>${sorted.length} 篇 ›</span></button></div>`
+    +grid('新约',books.filter(b=>bookIdx(b)>=nt&&bookIdx(b)<999))+grid('旧约',books.filter(b=>bookIdx(b)<nt))+grid('其他',books.filter(b=>bookIdx(b)===999))}
+function moreButton(list){return list.length>shown?`<button class="btn ghost more" id="more">再显示 ${Math.min(30,list.length-shown)} 篇（还有 ${list.length-shown} 篇）</button>`:''}
+function timeRes(){const list=sorted.filter(t=>!year||t.date.startsWith(year));return rows(list.slice(0,shown),true)+moreButton(list)}
+function logRes(){if(!S.log.length)return `<section class="panel"><h2>还没有听道记录</h2><p>在「找讲道」里点任意一篇开始听，听过的会按日期记在这里。</p></section>`;
+  const k=qs.log.trim();let recent=S.log.map(l=>({l,t:byId.get(l.id)})).filter(x=>x.t&&match(x.t,k));if(!k)recent=recent.slice(0,60);
+  if(!recent.length)return none;
+  return `<div class="group">${[...new Set(recent.map(x=>x.l.day))].map(day=>`<h3>${dzh(day)}</h3>${rows(recent.filter(x=>x.l.day===day).map(x=>x.t))}`).join('')}</div>`}
+function miniHTML(){if(tab==='now'&&!over)return'';const t=byId.get(+au.dataset.id||S.cur);if(!t)return'';const on=isOn(t);
+  const status=on?(net==='retry'?'正在重新连接':net==='slow'||connecting?'连接中':'正在播放'):failId===t.id?'播放失败':au.ended?'已播完':'已暂停';
   return `<div class="mini" role="group" aria-label="迷你播放器">
-<button class="mt" id="bmnow" aria-label="${esc(t.title)}，${status}，打开播放器"><span class="mini-title">${esc(t.title)}</span><span class="mini-status">${status}${t.speaker?' · '+esc(t.speaker):''}</span></button>
-<button class="mbtn" id="bmini" aria-label="${on?'暂停':'继续播放'}">${on?ICO.pause+'暂停':ICO.play+'播放'}</button></div>`}
+<button class="mt" id="bmnow" aria-label="${esc(t.title)}，${status}，打开播放器"><span class="mini-title">${esc(t.title)}</span><span class="mini-status">${status}</span></button>
+<button class="mbtn" id="bmini">${on?'暂停':'播放'}</button></div>`}
 function updateMini(){
   const focused=$('#minibox').contains(document.activeElement)?document.activeElement.id:'';
   $('#minibox').innerHTML=miniHTML();
   const b=$('#bmini');
   if(!b)return;
-  b.onclick=miniToggle;
+  b.onclick=()=>toggle(byId.get(+au.dataset.id||S.cur));
   $('#bmnow').onclick=()=>showTab('now',true);
   if(focused)document.getElementById(focused)?.focus({preventScroll:true});
 }
-function miniToggle(){if(au.paused){userPaused=false;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{})}else userPause()}
+function toggle(t){if(!t)return;
+  if(isOn(t)){userPause();return}
+  // A recording picked from the phone stays local when resumed.
+  if(+au.dataset.id===t.id&&au.dataset.local&&!au.error){userPaused=false;au.play().catch(()=>{});return}
+  play(t);soft()}
 /* refresh list icons and the mini bar without rebuilding the page */
 function updateRows(){document.querySelectorAll('.talk[data-id]').forEach(b=>{const t=byId.get(+b.dataset.id);if(!t)return;
-  b.classList.toggle('on',isOn(t));b.classList.toggle('cur',S.cur===t.id);const ic=b.querySelector('.ic');if(ic)ic.innerHTML=rowIco(t);
-  b.setAttribute('aria-label',(isOn(t)?'暂停':'播放')+'：'+t.title)})}
-function refreshRes(){const r=$('#res');if(!r)return;r.innerHTML=tab==='log'?logRes():timeRes();wireRows(r)}
+  b.classList.toggle('on',isOn(t));b.classList.toggle('cur',S.cur===t.id);b.querySelector('.row-state').innerHTML=rowState(t)})}
+function refreshRes(){const r=$('#res');if(!r)return;r.innerHTML=tab==='log'?logRes():tab==='all'?timeRes():findRes();wireRows(r)}
 function groupBySeries(list){const ss=[...new Set(list.map(t=>t.series))];
-  return ss.map(s=>`<div class="group"><h3>${esc(s)}</h3><div class="list">${list.filter(t=>t.series===s).map(row).join('')}</div></div>`).join('')}
+  return ss.map(s=>`<div class="group"><h3>${esc(s)}</h3>${rows(list.filter(t=>t.series===s))}</div>`).join('')}
 
-const NAV_ICONS={
-  listen:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>',
-  series:'<svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  history:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.5v6l4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
-};
-const TABS=[
-  ['now','收听','正在收听',NAV_ICONS.listen],
-  ['cat','分类','讲道分类',NAV_ICONS.series],
-  ['dl','下载','已下载',ICO.dl],
-  ['log','记录','听道记录',NAV_ICONS.history]
-];
-function showTab(key,focus){
-  if(tab!==key){q='';shown=30}
-  tab=key;selMode=false;sel.clear();confirmDel=false;render();window.scrollTo(0,0);
-  if(focus)$('#tab-'+key).focus({preventScroll:true});
+/* Navigation. Every page and layer is a browser history entry, so the phone's back key closes
+   what is on top (font sheet, passage, sub-page, tab) instead of leaving the site. */
+const TABS=[['now','收听'],['cat','找讲道'],['me','我的']];
+const PARENT={book:'cat',all:'cat',log:'me',dl:'me'};
+const TITLES={now:'同听一道',cat:'找讲道',me:'我的',all:'全部讲道',log:'听道记录',dl:'下载过的讲道'};
+let over='',sheet=false,settling=false,shownKey='now',shownOver='';
+const scrolls={};
+const depthNow=()=>(tab==='now'?0:PARENT[tab]?2:1)+(over?1:0)+(sheet?1:0);
+function commit(){
+  if(settling)return;
+  const depth=depthNow(),at=history.state?.depth||0,state={tab,book,over,sheet,depth};
+  if(depth>at)history.pushState(state,'');
+  else if(depth===at)history.replaceState(state,'');
+  else{settling=true;history.go(depth-at)}
 }
+window.addEventListener('popstate',()=>{
+  if(settling){settling=false;commit();return}
+  const st=history.state||{};
+  tab=TITLES[st.tab]||st.tab==='book'?st.tab:'now';book=st.book||'';over=st.over||'';sheet=!!st.sheet;
+  show(true);
+});
+function go(route){
+  if('tab' in route){tab=route.tab;over='';sheet=false}
+  if('book' in route)book=route.book;
+  if('over' in route)over=route.over;
+  if('sheet' in route)sheet=route.sheet;
+  show(false);commit();
+}
+function show(back){
+  const key=tab+(tab==='book'?book:'');
+  if(key!==shownKey){
+    scrolls[shownKey]=window.scrollY;shownKey=key;
+    if(!back)shown=30;
+    selMode=false;sel.clear();confirmDel=false;
+    render();window.scrollTo(0,back?scrolls[key]||0:0);
+  }
+  if(over!==shownOver){shownOver=over;OVERS[over]?.();$('#reader').hidden=!over}
+  drawSheet();
+  document.body.style.overflow=over||sheet?'hidden':'';
+  document.body.classList.toggle('reading',!!over);
+  updateMini();
+}
+function showTab(key){if(key===tab&&!over)window.scrollTo({top:0,behavior:'smooth'});else go({tab:key})}
+function zoomName(){return (ZOOM.find(([,z])=>z===(S.zoom||1))||ZOOM[1])[0]}
+let sheetFrom='';
+function openSize(){sheetFrom=document.activeElement?.id||'';go({sheet:true})}
+function drawSheet(){const el=$('#sheet');
+  if(sheet===!el.hidden)return;
+  el.hidden=!sheet;
+  if(!sheet){el.innerHTML='';if(sheetFrom)document.getElementById(sheetFrom)?.focus({preventScroll:true});return}
+  el.innerHTML=`<div role="dialog" aria-modal="true" aria-label="字号"><h2>字号</h2>${ZOOM.map(([l,z])=>`<button data-zoom="${z}" aria-pressed="${(S.zoom||1)===z}" style="font-size:${20*z}px">${l}</button>`).join('')}</div>`;
+  el.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{S.zoom=+b.dataset.zoom;save();render();history.back()});
+  el.querySelector('[aria-pressed=true]')?.focus();
+}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')history.back()};
+document.addEventListener('keydown',e=>{
+  if(!over&&!sheet)return;
+  if(e.key==='Escape'){history.back();return}
+  if(e.key!=='Tab')return;
+  const box=sheet?[...$('#sheet').querySelectorAll('button')]:[...$('#reader').querySelectorAll('button,a'),...$('#minibox').querySelectorAll('button')];
+  const i=box.indexOf(document.activeElement);
+  if(e.shiftKey?i<=0:i===box.length-1){e.preventDefault();box.at(e.shiftKey?-1:0)?.focus()}
+});
+const sizeButton=id=>`<button class="size-btn" id="${id}" aria-label="调整字号，现在是${zoomName()}">Aa</button>`;
+function header(){
+  if(PARENT[tab])return `<header class="hd sub"><button class="back" id="back">‹ ${TITLES[PARENT[tab]]}</button>${sizeButton('size')}<h1>${tab==='book'?`${esc(book)}<small>${sorted.filter(t=>t.book===book).length} 篇</small>`:TITLES[tab]}</h1></header>`;
+  return `<header class="hd"><img class="brand-art" src="assets/hero-lily-collage.webp" width="845" height="527" alt="" fetchpriority="high"><p class="eyebrow">ST HELEN'S · 福音之家</p><h1><span>${TITLES[tab]}</span></h1>${sizeButton('size')}</header>`}
 function guideButton(){return `<button class="glink${bgHint?' hint':''}" id="bguide">${ICO.lock}锁屏后老是停？查看设置</button>`}
-function recentMini(){const ids=[...new Set(S.log.map(l=>l.id))].filter(id=>id!==cur().id&&byId.get(id)).slice(0,5);
-  return ids.length?`<div class="group"><h3 class="recent-heading">最近听过</h3><div class="list">${ids.map(id=>row(byId.get(id))).join('')}</div></div>`:''}
+function recentIds(){return [...new Set(S.log.map(l=>l.id))].filter(id=>byId.has(id))}
+function resumeList(){const ids=recentIds().filter(id=>id!==cur().id),open=ids.filter(id=>!S.heard[id]&&pct(byId.get(id))>.01),list=(open.length?open:ids).slice(0,5);
+  return list.length?`<div class="group"><h3 class="sprig-heading">${open.length?'没听完的':'最近听过'}</h3>${rows(list.map(id=>byId.get(id)))}</div>`:''}
 function nextOf(t){if(!t||t.id<0||t.series==='单篇讲道')return null;const ser=sorted.filter(x=>x.series===t.series).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);const i=ser.findIndex(x=>x.id===t.id);return i>=0?ser[i+1]||null:null}
 function prevOf(t){if(!t||t.id<0)return null;if(t.series!=='单篇讲道'){const ser=sorted.filter(x=>x.series===t.series).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);const i=ser.findIndex(x=>x.id===t.id);if(i>0)return ser[i-1]}
   const i=sorted.findIndex(x=>x.id===t.id);return i>=0?sorted[i+1]||null:null}
 function nextAny(t){if(!t||t.id<0)return null;const i=sorted.findIndex(x=>x.id===t.id);return i>0?sorted[i-1]:null}
 const ZOOM=[['小',.9],['中',1],['大',1.15],['特大',1.3]];
-function applyZoom(){document.documentElement.style.setProperty('--zoom',S.zoom||1)}
-function render(){applyZoom();
+// Above the standard size, narrow screens put the four player settings on two rows.
+function applyZoom(){document.documentElement.classList.toggle('big',(S.zoom||1)>1);document.documentElement.style.setProperty('--zoom',S.zoom||1)}
+function render(){applyZoom();dragging=false;
   const focused=document.activeElement?.id;
-  $('#app').innerHTML=`<header class="hd"><img class="brand-art" src="assets/hero-lily-collage.webp" width="845" height="527" alt="" fetchpriority="high"><p class="eyebrow">ST HELEN'S · 福音之家</p><h1><span>同听一道</span></h1>
-<details class="font-menu"><summary id="font-toggle" aria-label="调整字号">Aa</summary><div class="zbar" role="group" aria-label="字号">${ZOOM.map(([l,z],i)=>`<button data-zoom="${z}" aria-pressed="${(S.zoom||1)===z}" aria-label="字号：${l}"><span aria-hidden="true">${['A−','A','A+','A++'][i]}</span></button>`).join('')}</div></details></header>
-
-<nav class="tabs" role="tablist" aria-label="讲道导航">${TABS.map(([k,short,full,icon])=>`<button class="tab" id="tab-${k}" role="tab" data-tab="${k}" aria-controls="tab-panel" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}"><span class="tab-icon" aria-hidden="true">${icon}</span><span class="tab-full">${full}</span><span class="tab-short">${short}</span></button>`).join('')}</nav>
-<div class="group" id="tab-panel" role="tabpanel" aria-labelledby="tab-${tab}">
-${tab==='cat'?`<div class="seg2" role="group" aria-label="分类方式"><button data-sub="time" aria-pressed="${sub==='time'}">按时间</button><button data-sub="book" aria-pressed="${sub==='book'}">按书卷</button></div>`:''}
-<div id="body" class="group">${body()}</div></div>
-<footer class="foot">${tab==='cat'?`<p>新的讲道每周日会放到教会网站上。这里没有的，可以去网站的中文聚会页面找：</p><a class="btn ghost" href="${SITE}/sunday/2pm/" target="_blank" rel="noopener">打开「福音之家」网页</a>`:''}
-${tab==='now'&&!bgHint?guideButton():''}
-<p>由此可见，听了道，才会信道；有了基督的话，才有道可听。<a href="scripture-copyright.html">（罗马书 10:17，OCCB）</a></p>
-<p class="note">讲道录音和讲义来自伦敦 St Helen's Bishopsgate 教会（st-helens.org.uk），版权归教会所有。本页为家人和少数教会朋友整理的非商业听道页面，录音直接从教会网站播放。</p></footer>`;
+  $('#app').innerHTML=`${header()}
+<main id="body" class="group">${body()}</main>
+${tab==='now'?`<footer class="foot"><p>由此可见，听了道，才会信道；有了基督的话，才有道可听。<a href="scripture-copyright.html">（罗马书 10:17，OCCB）</a></p></footer>`:tab==='cat'||tab==='all'?`<footer class="foot"><p>新的讲道每周日会放到教会网站上。这里没有的，可以去<a href="${SITE}/sunday/2pm/" target="_blank" rel="noopener">「福音之家」网页</a>找。</p></footer>`:''}`;
+  const main=PARENT[tab]||tab;
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button id="tab-${k}" data-tab="${k}" ${main===k?'aria-current="page"':''}>${l}</button>`).join('');
   wire();
   updateMini();
-  if(['font-toggle','rate','play-mode'].includes(focused)){
-    document.getElementById(focused)?.focus({preventScroll:true});
-  }
+  if(focused&&focused!=='q')document.getElementById(focused)?.focus({preventScroll:true});
 }
-document.addEventListener('click',e=>{
-  const menu=$('.font-menu[open]');
-  if(menu&&!menu.contains(e.target))menu.open=false;
-});
-document.addEventListener('keydown',e=>{
-  const menu=$('.font-menu[open]');
-  if(e.key==='Escape'&&menu){menu.open=false;$('#font-toggle').focus()}
-});
 function wire(){
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=e=>showTab(b.dataset.tab,e.detail===0));
-  $('.tabs').onkeydown=e=>{
-    const i=TABS.findIndex(([key])=>key===tab);
-    const n=TABS.length;
-    const keys={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1};
-    if(!Object.hasOwn(keys,e.key))return;
-    e.preventDefault();showTab(TABS[keys[e.key]][0],true);
-  };
-  if($('#bps'))$('#bps').onclick=()=>openReader();
-  if($('#bguide'))$('#bguide').onclick=()=>{bgHint=false;openGuide()};
-  document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{S.zoom=+b.dataset.zoom;save();render();$('#font-toggle').focus({preventScroll:true})});
-  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub;render()});
-  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{book=b.dataset.book;render()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  const on=(id,f)=>{const b=$('#'+id);if(b)b.onclick=f};
+  on('back',()=>history.back());on('size',openSize);on('go-size',openSize);
+  on('go-all',()=>go({tab:'all'}));on('go-log',()=>go({tab:'log'}));on('go-dl',()=>go({tab:'dl'}));on('go-about',()=>go({over:'about'}));
+  on('bps',()=>go({over:'passage'}));on('bguide',()=>{bgHint=false;go({over:'guide'})});
+  wireBooks();
   document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{year=b.dataset.year||null;shown=30;render()});
-  const qi=$('#q');if(qi){let comp=false;const go=()=>{q=qi.value;shown=30;refreshRes()};
-    qi.addEventListener('compositionstart',()=>comp=true);qi.addEventListener('compositionend',()=>{comp=false;go()});
-    qi.addEventListener('input',()=>{if(!comp)go()});qi.addEventListener('search',go);
-    qi.addEventListener('keydown',e=>{if(e.key==='Enter'){go();qi.blur()}});if($('#qgo'))$('#qgo').onclick=()=>{comp=false;go();qi.blur()}}
+  const qi=$('#q');if(qi){let comp=false;const run=()=>{qs[tab]=qi.value;shown=30;refreshRes()};
+    qi.addEventListener('compositionstart',()=>comp=true);qi.addEventListener('compositionend',()=>{comp=false;run()});
+    qi.addEventListener('input',()=>{if(!comp)run()});qi.addEventListener('search',run);
+    qi.addEventListener('keydown',e=>{if(e.key==='Enter'&&!comp){run();qi.blur()}})}
   wireRows(document);wireRest();
 }
+function wireBooks(){document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>go({tab:'book',book:b.dataset.book}))}
 function wireRows(root){
+  if(root!==document){wireBooks();const all=$('#go-all');if(all)all.onclick=()=>go({tab:'all'})}
   if(root.querySelector('#more'))root.querySelector('#more').onclick=()=>{shown+=30;refreshRes()};
   root.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(selMode&&tab==='dl'){const i=+b.dataset.id;sel.has(i)?sel.delete(i):sel.add(i);confirmDel=false;render();return}const t=byId.get(+b.dataset.id);
-    if(+au.dataset.id===t.id&&au.src){miniToggle();return}
-    if(navigator.onLine===false&&S.dl[t.id]){tab='now';S.cur=t.id;save();render();window.scrollTo({top:0,behavior:'smooth'});setStatus('现在没有网络。点下面的「没网？选手机里下载好的录音来播」就能听。');return}
-    play(t);soft()});
+    if(+au.dataset.id===t.id&&au.src){toggle(t);return}
+    if(navigator.onLine===false&&S.dl[t.id]){S.cur=t.id;save();if(tab==='now')render();else go({tab:'now'});window.scrollTo(0,0);setStatus('现在没有网络。点下面的「没网？选手机里下载好的录音来播」就能听。');return}
+    play(t);soft();if(tab==='now')window.scrollTo({top:0,behavior:'smooth'})});
 }
 function paintSeek(slider){
   const percent=Number(slider.max)>0 ? 100*Number(slider.value)/Number(slider.max) : 0;
   slider.style.setProperty('--progress',percent+'%');
 }
 function wireRest(){
-  const rate=$('#rate');if(rate)rate.onchange=()=>{S.rate=+rate.value;au.playbackRate=S.rate;save()};
+  const rate=$('#rate'),fit=()=>rate.style.width=`calc(${(String(S.rate).length+1)*.56}em + 18px)`;
+  if(rate){fit();rate.onchange=()=>{S.rate=+rate.value;au.playbackRate=S.rate;save();fit()}}
   const mode=$('#play-mode');
   if(mode)mode.onchange=()=>{
     S.mode=mode.value;
     mode.querySelector('option[value="stop"]')?.remove();
     save();
   };
-  const bdl=$('#bdl');if(bdl)bdl.addEventListener('click',()=>{const t=cur();if(t&&t.id>0&&!S.dl[t.id]){S.dl[t.id]=Date.now();save();setTimeout(render,300)}});
+  const bdl=$('#bdl');if(bdl)bdl.addEventListener('click',()=>{const t=cur();if(t&&t.id>0&&!S.dl[t.id]){S.dl[t.id]=Date.now();save();setTimeout(()=>{if(tab==='now')render()},300)}});
   if($('#selon'))$('#selon').onclick=()=>{selMode=true;sel.clear();confirmDel=false;render()};
   if($('#seldone'))$('#seldone').onclick=()=>{selMode=false;sel.clear();confirmDel=false;render()};
   if($('#selall'))$('#selall').onclick=()=>{const ids=Object.keys(S.dl).map(Number).filter(id=>byId.get(id));if(ids.every(i=>sel.has(i)))sel.clear();else ids.forEach(i=>sel.add(i));confirmDel=false;render()};
@@ -462,21 +512,33 @@ function wireRest(){
   if($('#delyes'))$('#delyes').onclick=()=>{sel.forEach(i=>delete S.dl[i]);save();sel.clear();confirmDel=false;selMode=false;render()};
   const bl=$('#blocal');if(bl)bl.onclick=()=>{const t=cur();if(!S.dl[t.id]){setStatus('这一篇还没下载。先点「下载」，下载好以后没网也能听。',true);return}const f=$('#localf');f.value='';f.click()};
   if($('#bplay')){
-  $('#bplay').onclick=()=>{const t=cur();if(!au.paused&&au.dataset.id==t.id){userPause()}else play(t)};
-  if($('#bprev'))$('#bprev').onclick=()=>{const p=prevOf(cur());if(p){play(p);render()}};
-  if($('#bnext'))$('#bnext').onclick=()=>{const n=nextOf(cur())||nextAny(cur());if(n){play(n);render()}};
-  const sk=$('#seek');sk.oninput=()=>{paintSeek(sk);seekTo(+sk.value)};}
+    $('#bplay').onclick=()=>toggle(cur());
+    $('#bprev').onclick=()=>{const p=prevOf(cur());if(p){play(p);soft()}};
+    $('#bnext').onclick=()=>{const n=nextOf(cur())||nextAny(cur());if(n){play(n);soft()}};
+    $('#back15').onclick=()=>skip(-15);$('#fwd15').onclick=()=>skip(15);
+    if($('#retry'))$('#retry').onclick=retry;
+    if($('#bnew'))$('#bnew').onclick=()=>{play(sorted[0]);soft()};
+    // Preview while dragging; jump once the finger lifts, so one drag is one request.
+    const sk=$('#seek');sk.oninput=()=>{dragging=true;paintTime(+sk.value,+sk.max)};
+    sk.onchange=()=>{dragging=false;seekTo(+sk.value)};}
 }
+function paintTime(at,d){const sk=$('#seek');if(!sk)return;
+  sk.max=Math.round(d);if(!dragging)sk.value=Math.round(at);paintSeek(sk);sk.setAttribute('aria-valuetext',fmt(at));
+  $('#tcur').textContent=fmt(at);$('#tdur').textContent=left(at,d)}
+function skip(by){const t=cur(),d=span(t);seekTo(Math.max(0,Math.min(d?d-1:1e9,spot(t)+by)));msPos()}
 function psHTML(passages){return passages.map(p=>`<div class="vs"><h3>${esc(p.r)}</h3>${p.v.map((v,i)=>`<p><sup>${(i===0||v[0]!==p.v[i-1][0])&&p.v[0][0]!==p.v[p.v.length-1][0]?v[0]+':':''}${esc(v[1])}</sup>${esc(v[2])}</p>`).join('')}</div>`).join('')}
-async function openReader(){const t=cur();const r=$('#reader');const fs=S.fs||1.15;
-  r.setAttribute('aria-label','经文');
-  r.innerHTML=`<div class="rbar"><button class="btn ghost" id="rclose">‹ 返回</button><div class="rsize"><button class="btn ghost" id="rminus" aria-label="字变小">A−</button><button class="btn ghost" id="rplus" aria-label="字变大">A+</button></div></div>
-<article class="rbody" style="font-size:${fs}rem"><span class="sprig">${LILY_SPRIG}</span><p class="lab">经文</p><h2>${esc(t.title)}</h2><div class="meta"><span>${esc(t.ref)}</span>${t.speaker?`<span>讲员 ${esc(t.speaker)}</span>`:''}<span>${dzh(t.date)}</span></div><p class="muted">系列：${esc(t.series)}</p><hr>
-<div id="passage" aria-live="polite">正在加载经文…</div><hr><p class="note"><a href="scripture-copyright.html" target="_blank" rel="noopener">经文版权与许可 · 圣经当代译本开放资源（OCCB，简体）</a></p></article>`;
-  r.hidden=false;document.body.style.overflow='hidden';r.scrollTop=0;
-  $('#rclose').onclick=closeReader;
-  const sz=d=>{S.fs=Math.max(.9,Math.min(1.8,+(((S.fs||1.15)+d).toFixed(2))));save();r.querySelector('.rbody').style.fontSize=S.fs+'rem'};
-  $('#rminus').onclick=()=>sz(-.15);$('#rplus').onclick=()=>sz(.15);
+function layer(label,html){const r=$('#reader');r.setAttribute('aria-label',label);
+  r.innerHTML=`<div class="rbar"><button class="back" id="rclose">‹ 返回</button>${sizeButton('rsize')}</div><article class="rbody" style="font-size:${S.fs||1.15}rem">${html}</article>`;
+  r.hidden=false;r.scrollTop=0;$('#rclose').onclick=()=>history.back();$('#rsize').onclick=openSize;$('#rclose').focus({preventScroll:true});return r}
+const OVERS={passage:openReader,guide:openGuide,about:openAbout};
+function openAbout(){layer('关于和版权',`<span class="sprig">${LILY_SPRIG}</span><h2>关于和版权</h2>
+<p>讲道录音和讲义来自伦敦 St Helen's Bishopsgate 教会（st-helens.org.uk），版权归教会所有。本页为家人和少数教会朋友整理的非商业听道页面，录音直接从教会网站播放。</p>
+<p><a href="${SITE}/sunday/2pm/" target="_blank" rel="noopener">打开「福音之家」网页</a></p>
+<p><a href="scripture-copyright.html" target="_blank" rel="noopener">经文版权与许可 · 圣经当代译本开放资源（OCCB，简体）</a></p>
+<p class="note">听道记录、进度和字号只保存在这部手机的这个浏览器里。</p>`)}
+async function openReader(){const t=cur();
+  const r=layer('经文',`<span class="sprig">${LILY_SPRIG}</span><h2>${esc(t.title)}</h2><div class="meta"><span>${esc(t.ref)}</span>${t.speaker?`<span>讲员 ${esc(t.speaker)}</span>`:''}<span>${dzh(t.date)}</span></div><p class="muted">系列：${esc(t.series)}</p><hr>
+<div id="passage" aria-live="polite">正在加载经文…</div><hr><p class="note"><a href="scripture-copyright.html" target="_blank" rel="noopener">经文版权与许可 · 圣经当代译本开放资源（OCCB，简体）</a></p>`);
   const passage=r.querySelector('#passage');
   try {
     passage.innerHTML=psHTML(scripture.match(t.ref,await scripture.load()));
@@ -488,39 +550,39 @@ async function openReader(){const t=cur();const r=$('#reader');const fs=S.fs||1.
 let bgHint=false;
 const BRANDS=[['ip','苹果 iPhone'],['mi','小米 / 红米'],['hw','华为 / 荣耀'],['op','OPPO / 一加 / realme'],['vv','vivo / iQOO'],['other','其他牌子']];
 const BATT={
- mi:'打开手机<b>「设置」→「应用设置」→「应用管理」</b>（新系统叫「设置」→「应用」→「应用管理」），找到 <b>QQ浏览器</b>，点<b>「省电策略」</b>，选<b>「无限制」</b>。同一页里如果有<b>「自启动」</b>，也打开。<br>找不到的话，也可以走这条路：<b>「设置」→「省电与电池」→ 右上角齿轮 →「应用智能省电」</b>，找到 QQ浏览器，选<b>「无限制」</b>。',
- hw:'打开手机<b>「设置」→「电池」→「应用启动管理」</b>，找到 <b>QQ浏览器</b>，把<b>「自动管理」关掉</b>，在弹出的窗口里把<b>「允许自启动」「允许关联启动」「允许后台活动」</b>三个都打开，点确定。<br>同一个「电池」页面里，再点<b>「更多电池设置」</b>，打开<b>「休眠时始终保持网络连接」</b>，锁屏后在线播放才不会断网。',
- op:'打开手机<b>「设置」→「电池」→「应用耗电管理」</b>（有的手机在「更多设置」里），找到 <b>QQ浏览器</b>，打开<b>「允许后台运行」</b>或<b>「允许完全后台行为」</b>。',
- vv:'打开手机<b>「设置」→「电池」→「后台耗电管理」</b>，找到 <b>QQ浏览器</b>，选<b>「允许后台高耗电」</b>或<b>「允许后台运行」</b>。',
+ mi:'打开手机<b>「设置」→「应用设置」→「应用管理」</b>（新系统叫「设置」→「应用」→「应用管理」），找到 <b>@APP@</b>，点<b>「省电策略」</b>，选<b>「无限制」</b>。同一页里如果有<b>「自启动」</b>，也打开。<br>找不到的话，也可以走这条路：<b>「设置」→「省电与电池」→ 右上角齿轮 →「应用智能省电」</b>，找到 @APP@，选<b>「无限制」</b>。',
+ hw:'打开手机<b>「设置」→「电池」→「应用启动管理」</b>，找到 <b>@APP@</b>，把<b>「自动管理」关掉</b>，在弹出的窗口里把<b>「允许自启动」「允许关联启动」「允许后台活动」</b>三个都打开，点确定。<br>同一个「电池」页面里，再点<b>「更多电池设置」</b>，打开<b>「休眠时始终保持网络连接」</b>，锁屏后在线播放才不会断网。',
+ op:'打开手机<b>「设置」→「电池」→「应用耗电管理」</b>（有的手机在「更多设置」里），找到 <b>@APP@</b>，打开<b>「允许后台运行」</b>或<b>「允许完全后台行为」</b>。',
+ vv:'打开手机<b>「设置」→「电池」→「后台耗电管理」</b>，找到 <b>@APP@</b>，选<b>「允许后台高耗电」</b>或<b>「允许后台运行」</b>。',
  ip:'iPhone 一般不用改设置，用 <b>Safari</b> 打开这个网页就能锁屏后继续放。',
- other:'打开手机<b>「设置」→「应用」</b>，找到 <b>QQ浏览器</b>，点进去找<b>「电池」或「耗电」</b>，选<b>「不限制」「无限制」或「允许后台运行」</b>。'};
-function guideHTML(){const b=S.brand||'';
- return `<p class="lab">设置</p><h2>锁屏后不停播</h2><p class="muted">锁屏后停下来，常见原因有两个：一是手机为了省电把浏览器停掉，二是走路时信号不好、网络断了一下。网络的问题本页已经会自动重新连接；省电的问题需要按下面设置一次。按下面几步设置一次，以后锁屏也能接着听。各个牌子手机的菜单名字可能略有不同，找意思相近的就行。</p><hr>
+ other:'打开手机<b>「设置」→「应用」</b>，找到 <b>@APP@</b>，点进去找<b>「电池」或「耗电」</b>，选<b>「不限制」「无限制」或「允许后台运行」</b>。'};
+const APPS=['微信','QQ浏览器','其他浏览器'];
+const thisApp=()=>/MicroMessenger/i.test(navigator.userAgent)?'微信':/MQQBrowser/i.test(navigator.userAgent)?'QQ浏览器':'其他浏览器';
+function guideHTML(){const b=S.brand||'',picked=APPS.includes(S.app)?S.app:thisApp(),app=picked==='其他浏览器'?'你用的浏览器':picked;
+ return `<h2>锁屏后不停播</h2><p class="muted">锁屏后停下来，常见原因有两个：一是手机为了省电把播放停掉，二是走路时信号不好、网络断了一下。网络的问题本页已经会自动重新连接；省电的问题需要按下面设置一次。按下面几步设置一次，以后锁屏也能接着听。各个牌子手机的菜单名字可能略有不同，找意思相近的就行。</p><hr>
 <h3>第一步：选你的手机牌子</h3><div class="bchips" role="group" aria-label="手机牌子">${BRANDS.map(([k,l])=>`<button data-brand="${k}" aria-pressed="${b===k}">${l}</button>`).join('')}</div>
+${b&&b!=='ip'?`<h3>第二步：你在哪里打开同听一道</h3><div class="bchips" role="group" aria-label="打开方式">${APPS.map(a=>`<button data-app="${a}" aria-pressed="${a===picked}">${a}</button>`).join('')}</div>`:''}
 ${b==='ip'?`<ol class="gsteps">
 <li><b>用 Safari 打开</b>（最重要）<br>在微信里点开链接后，点右上角<b>「···」</b>，选<b>「在 Safari 中打开」</b>（或用默认浏览器打开）。微信里面的网页锁屏后常常会停。</li>
 <li><b>不要把 Safari 划掉</b><br>听的时候可以锁屏、可以回主屏幕，但不要在多任务界面把 Safari 往上划走，划走就停了。</li>
 <li><b>注意「低电量模式」</b><br>如果开了<b>「设置」→「电池」→「低电量模式」</b>，后台播放偶尔会被停。老是停的话，先关掉它试试。</li>
 <li><b>用锁屏控制</b><br>锁屏后，在锁屏界面上能看到「同听一道」的播放条，可以直接暂停、继续、换上一篇或下一篇。</li>
 <li><b>试一试</b><br>回到这里点「播放」，锁上屏幕，等五分钟听听还在不在放。</li></ol>`:b?`<ol class="gsteps">
-<li><b>关掉省电限制</b>（最重要）<br>${BATT[b]}</li>
-<li><b>锁住后台</b><br>打开「最近任务」（从屏幕底部往上滑并停一下，或点导航栏的方块键），在 QQ浏览器 的卡片上<b>往下拉</b>或<b>长按</b>，点<b>小锁</b>图标。这样一键清理时不会把它关掉。</li>
-<li><b>允许通知</b><br>打开<b>「设置」→「通知」</b>，找到 QQ浏览器，打开<b>「允许通知」</b>。有些手机要显示"正在播放"的通知，声音才能在后台继续。</li>
+<li><b>关掉省电限制</b>（最重要）<br>${BATT[b].replaceAll('@APP@',app)}</li>
+<li><b>锁住后台</b><br>打开「最近任务」（从屏幕底部往上滑并停一下，或点导航栏的方块键），在${app}的卡片上<b>往下拉</b>或<b>长按</b>，点<b>小锁</b>图标。这样一键清理时不会把它关掉。</li>
+<li><b>允许通知</b><br>打开<b>「设置」→「通知」</b>，找到${app}，打开<b>「允许通知」</b>。有些手机要显示"正在播放"的通知，声音才能在后台继续。</li>
 <li><b>试一试</b><br>回到这里点「播放」，锁上屏幕，等五分钟听听还在不在放。</li></ol>`:`<p class="note">点上面你的手机牌子，下面会显示对应的设置步骤。</p>`}
 <hr><h3>如果设置后还会停</h3>
 <div class="gtip"><b>最稳的办法：</b>有网时点「下载」，然后${b==='ip'?'打开 iPhone 的<b>「文件」App →「下载项」</b>，点那个录音文件播放':'打开手机的<b>「文件管理」→「下载」</b>，点那个录音文件，用手机自带的<b>音乐播放器</b>播放'}。系统播放器锁屏也能一直放，适合散步时听（这样听不会记进「听道记录」）。</div>
 <p class="note">另外，这一页已经设定好：网络断了一下会自动重新连接，从停下的地方接着放；如果是被手机停了，一点亮屏幕回到这里，也会自动接着放。</p>`}
-function openGuide(){const r=$('#reader');const fs=S.fs||1.15;
-  r.innerHTML=`<div class="rbar"><button class="btn ghost" id="rclose">‹ 返回</button><div class="rsize"><button class="btn ghost" id="rminus" aria-label="字变小">A−</button><button class="btn ghost" id="rplus" aria-label="字变大">A+</button></div></div><article class="rbody" style="font-size:${fs}rem"><span class="sprig">${LILY_SPRIG}</span>${guideHTML()}</article>`;
-  r.hidden=false;document.body.style.overflow='hidden';
-  $('#rclose').onclick=closeReader;
-  const sz=d=>{S.fs=Math.max(.9,Math.min(1.8,+(((S.fs||1.15)+d).toFixed(2))));save();r.querySelector('.rbody').style.fontSize=S.fs+'rem'};
-  $('#rminus').onclick=()=>sz(-.15);$('#rplus').onclick=()=>sz(.15);
-  openGuideRewire(r)}
-function openGuideRewire(r){r.querySelectorAll('[data-brand]').forEach(x=>x.onclick=()=>{S.brand=x.dataset.brand;save();const y=r.scrollTop;r.querySelector('.rbody').innerHTML=`<span class="sprig">${LILY_SPRIG}</span>${guideHTML()}`;openGuideRewire(r);r.scrollTop=y})}
-function closeReader(){$('#reader').hidden=true;document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#reader').hidden)closeReader()});
-function onlineFail(){if(au.dataset.local){setStatus('这个文件播放不了，请换一个录音文件试试。',true);return}failId=+au.dataset.id;if(tab==='now')render();else updateMini();setStatus(S.dl[failId]?'没能在线播放，可能是没有网络。这一篇已下载，点下面的按钮选手机里的录音就能听。':'没能播放，请检查网络后再试。',true)}
+function openGuide(){openGuideRewire(layer('锁屏后不停播',`<span class="sprig">${LILY_SPRIG}</span>${guideHTML()}`))}
+function openGuideRewire(r){r.querySelectorAll('[data-brand],[data-app]').forEach(x=>x.onclick=()=>{if(x.dataset.brand)S.brand=x.dataset.brand;else S.app=x.dataset.app;save();const y=r.scrollTop;r.querySelector('.rbody').innerHTML=`<span class="sprig">${LILY_SPRIG}</span>${guideHTML()}`;openGuideRewire(r);r.scrollTop=y})}
+function onlineFail(){net='';connecting=false;
+  if(au.dataset.local){soft();setStatus('这个文件播放不了，请换一个录音文件试试。',true);return}
+  failId=+au.dataset.id;soft()}
+function retry(){const t=cur();
+  if(net&&+au.dataset.id===t.id){clearTimeout(rcTimer);rcTimer=rcTries=0;if(!tryRecover('retry',true))onlineFail();return}
+  play(t);soft()}
 function setStatus(m,err){const e=$('#st');if(e){e.textContent=m;e.className='status'+(err?' err':'')}}
 let playSeq=0, pending=null;
 // A src reset can dispatch pause/timeupdate for the outgoing track under the new id.
@@ -553,23 +615,28 @@ function seekTo(at){
   if(+au.dataset.id===t.id&&pending)pending.at=at;
   S.pos[t.id]={...S.pos[t.id],t:at};save();
   if(+au.dataset.id===t.id&&au.readyState)au.currentTime=at;
-  const label=$('#tcur');if(label)label.textContent=fmt(at);
+  paintTime(at,span(t));
 }
 function play(t,local){
   if(local||au.dataset.id!=t.id||au.dataset.local||au.error){
     checkpoint();
-    clearTimeout(rcTimer);clearTimeout(stallT);rcTimer=stallT=playedId=0;
+    clearTimeout(rcTimer);clearTimeout(stallT);rcTimer=stallT=playedId=0;net='';
     const at=S.pos[t.id]?.t||0;
     loadSource(t,local||mp3(t),local,at>0&&!(S.heard[t.id]&&pct(t)>.97)?at:0);
   }
   S.cur=t.id;save();
-  au.playbackRate=S.rate;setStatus(au.dataset.local?'':'正在连接，请稍等……');
-  const my=++playSeq;const pr=au.play();if(pr&&pr.catch)pr.catch(e=>{if(my!==playSeq||(e&&e.name==='AbortError'))return;onlineFail()});
+  au.playbackRate=S.rate;failId=0;connecting=au.readyState<3;
+  const my=++playSeq;const pr=au.play();if(pr&&pr.catch)pr.catch(e=>{if(my!==playSeq||(e&&e.name==='AbortError'))return;
+    // The browser wants a tap first: that is not a network problem.
+    if(e?.name==='NotAllowedError'){connecting=false;soft();return}
+    if(!tryRecover('play'))onlineFail()});
   logListen(t);userPaused=false;rcTries=0;setMeta(t);
 }
 /* Lock-screen controls (Media Session) and resume after the system pauses us */
 let userPaused=false,sysPaused=false;
-function userPause(){userPaused=true;au.pause()}
+function userPause(){userPaused=true;connecting=false;
+  if(net){net='';clearTimeout(rcTimer);clearTimeout(stallT);rcTimer=stallT=0}
+  clearTimeout(slowT);if(au.paused)soft();else au.pause()}
 let ART=null;
 function artwork(){if(ART)return ART;try{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
   g.fillStyle='#5b8467';g.fillRect(0,0,512,512);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
@@ -586,18 +653,18 @@ if('mediaSession' in navigator){const ms=navigator.mediaSession,on=(k,f)=>{try{m
   on('seekbackward',d=>{seekTo(Math.max(0,(pending?.at??au.currentTime)-((d&&d.seekOffset)||15)));msPos()});
   on('seekforward',d=>{seekTo(Math.min(au.duration||1e9,(pending?.at??au.currentTime)+((d&&d.seekOffset)||15)));msPos()});
   on('seekto',d=>{if(d&&isFinite(d.seekTime)){seekTo(d.seekTime);msPos()}})}
-au.addEventListener('playing',()=>{sysPaused=false;if(!au.dataset.local&&failId===+au.dataset.id){failId=0}if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';msPos()});
+au.addEventListener('playing',()=>{sysPaused=false;net='';connecting=false;clearTimeout(slowT);if(!au.dataset.local&&failId===+au.dataset.id){failId=0}if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';msPos()});
 au.addEventListener('pause',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';if(!userPaused&&!au.ended&&document.hidden)sysPaused=true});
 au.addEventListener('ratechange',msPos);au.addEventListener('loadedmetadata',msPos);
 window.addEventListener('online',()=>{if(tab==='now')render()});window.addEventListener('offline',()=>{if(tab==='now')render()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sysPaused&&au.paused&&au.src){sysPaused=false;bgHint=true;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{});if(tab==='now')render();else updateMini();setStatus('刚才锁屏时手机停了播放，已经从停下的地方接着放。老是这样的话，点上面「锁屏后老是停？」看怎么设置。')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sysPaused&&au.paused&&au.src){sysPaused=false;bgHint=true;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{});if(tab==='now')render();else updateMini();setStatus('刚才锁屏时手机停了播放，已经从停下的地方接着放。老是这样的话，点下面「锁屏后老是停？」看怎么设置。')}});
 let lastSave=0;
 au.ontimeupdate=()=>{
   confirmPosition();
   if((au.currentTime===0&&S.pos[+au.dataset.id]?.t>0)||pending||!au.readyState||au.seeking||au.error||au.ended||!Number.isFinite(au.duration)||au.duration<=0)return;
   const id=+au.dataset.id,t=byId.get(id);if(!t)return;const d=au.duration||0;
   if(id>0&&Date.now()-lastSave>3000){S.pos[id]={t:au.currentTime,d};if(d&&au.currentTime/d>.9)S.heard[id]=1;save();lastSave=Date.now();msPos()}
-  if(S.cur===id){const sk=$('#seek');if(sk&&document.activeElement!==sk){sk.max=Math.round(d);sk.value=Math.round(au.currentTime);paintSeek(sk)}const a=$('#tcur'),b=$('#tdur');if(a)a.textContent=fmt(au.currentTime);if(b&&d)b.textContent=fmt(d)}};
+  if(S.cur===id&&!dragging)paintTime(au.currentTime,d)};
 const soft=()=>{if(tab==='now')render();else{updateMini();updateRows()}};
 au.onplaying=()=>{const l=au.dataset.local;soft();if(l)setStatus('正在播放手机里的录音，没网也能听。')};
 au.onpause=()=>{checkpoint();soft()};
@@ -627,17 +694,19 @@ au.onended=()=>{
     setStatus(S.mode==='shuffle'?'已随机播放另一篇讲道。':'已自动播放下一篇。');
   }else{
     soft();
+    if(!next&&S.mode==='series')setStatus('这个系列已经听完了，可以在「找讲道」里选下一个。');
     if(next&&au.dataset.local)setStatus('下一篇是「'+next.title+'」。没网时请点「没网？选手机里下载好的录音来播」再选一次文件。');
   }
 };
 au.onerror=()=>{if(au.dataset.local&&au.src!==localUrl)return;if(!au.dataset.local&&tryRecover('error'))return;onlineFail()};
 /* Network hiccups (walking between signals, lock screen): reconnect and carry on from the same spot */
-let rcTimer=0,rcTries=0,stallT=0,playedId=0;
-function tryRecover(why){const id=+au.dataset.id,t=byId.get(id);if(!t||id<0||au.dataset.local||userPaused||playedId!==id)return false;
-  if(rcTries>=8)return false;if(rcTimer)return true;
+let rcTimer=0,rcTries=0,stallT=0,slowT=0,playedId=0;
+function tryRecover(why,now){const id=+au.dataset.id,t=byId.get(id);if(!t||id<0||au.dataset.local||userPaused)return false;
+  // A talk that has never started gets fewer tries, as its file may simply be missing.
+  if(rcTries>=(playedId===id?8:3))return false;if(rcTimer)return true;
   const seq=playSeq;rcTries++;
-  const wait=navigator.onLine===false?0:Math.min(2000*rcTries,15000);
-  setStatus('网络不太稳，正在重新连接……');
+  const wait=now||navigator.onLine===false?0:Math.min(2000*rcTries,15000);
+  net='retry';connecting=false;clearTimeout(slowT);soft();
   const go=()=>{rcTimer=0;if(userPaused||+au.dataset.id!==id)return;
     if(navigator.onLine===false){rcTimer=-1;return}
     if(seq!==playSeq||au.dataset.local)return;
@@ -646,16 +715,17 @@ function tryRecover(why){const id=+au.dataset.id,t=byId.get(id);if(!t||id<0||au.
     const pr=au.play();if(pr&&pr.catch)pr.catch(e=>{if(seq!==playSeq||e?.name==='AbortError')return;if(!tryRecover('play'))onlineFail()})};
   rcTimer=setTimeout(go,wait);return true}
 au.addEventListener('playing',()=>{playedId=+au.dataset.id;rcTries=0;clearTimeout(stallT);stallT=0;if(rcTimer>0){clearTimeout(rcTimer)}rcTimer=0});
-const watchStall=()=>{if(au.dataset.local||userPaused||au.paused)return;clearTimeout(stallT);
+const watchStall=()=>{if(au.dataset.local||userPaused||au.paused)return;clearTimeout(stallT);clearTimeout(slowT);
+  slowT=setTimeout(()=>{if(!userPaused&&!au.paused&&!net&&au.readyState<3){net='slow';soft()}},3000);
   stallT=setTimeout(()=>{if(!userPaused&&!au.paused&&au.readyState<3)tryRecover('stall')},12000)};
 au.addEventListener('waiting',watchStall);au.addEventListener('stalled',watchStall);
 window.addEventListener('online',()=>{if(rcTimer===-1){rcTimer=0;rcTries=Math.max(0,rcTries-1);tryRecover('online')}});
 let localUrl=null;
 $('#localf').onchange=()=>{const f=$('#localf').files[0];if(!f)return;
   const m=f.name.match(/(SC|FL|WA)\d{2}-\d{3}/i);let t=m&&TALKS.find(x=>x.file.toUpperCase().startsWith(m[0].toUpperCase()));
-  if(!t){t={id:-1,date:new Date().toISOString().slice(0,10),title:f.name.replace(/\.[^.]+$/,''),ref:'',book:'',speaker:'',series:'手机里的录音',type:'SC',file:'',dur:0,sheet:''};byId.set(-1,t)}
+  if(!t){t={id:-1,date:localDay(),title:f.name.replace(/\.[^.]+$/,''),ref:'',book:'',speaker:'',series:'手机里的录音',type:'SC',file:'',dur:0,sheet:''};byId.set(-1,t)}
   const old=localUrl;localUrl=URL.createObjectURL(f);if(old)setTimeout(()=>URL.revokeObjectURL(old),5000);
-  tab='now';play(t,localUrl);render();window.scrollTo({top:0,behavior:'smooth'});
+  play(t,localUrl);if(tab==='now'&&!over)render();else go({tab:'now'});window.scrollTo(0,0);
   setStatus(t.id<0?'正在播放手机里的录音。没认出是哪一篇，所以不会记进听道记录。':'正在播放手机里的录音，没网也能听。')};
 const nativeApp=window.Capacitor?.isNativePlatform?.()
 let checking=false,lastCheck=0
@@ -688,9 +758,11 @@ async function checkLatest(){
   }catch{}finally{clearTimeout(timer)}
  }
  checking=false
- if(ok&&!selMode&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render()
+ if(ok&&!selMode&&!sheet&&!dragging&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render()
 }
 if(!nativeApp&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+history.replaceState({tab:'now',depth:0},'');
 render();setMeta(cur());
 checkLatest()
 window.addEventListener('online',checkLatest)

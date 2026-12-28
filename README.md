@@ -6,13 +6,13 @@ A mobile-friendly listening app for the Sunday Mandarin talks of St Helen's Bish
 
 ## Features
 
-- 200+ Mandarin talks from November 2022 onwards, browsable by date or by Bible book, with search
-- In-page player with playback speed, previous/next talk, series playback, single-talk repeat, archive shuffle, and resume from where you stopped
-- Lock-screen controls, plus automatic reconnection when the network drops mid-talk (useful when listening on a walk)
+- 200+ Mandarin talks from November 2022 onwards, browsable by date or by Bible book, with search by title, speaker or passage (e.g. 太13)
+- In-page player with 15-second skip, playback speed, previous/next talk, series playback, single-talk repeat, archive shuffle, and resume from where you stopped
+- Lock-screen controls, plus automatic reconnection when the network drops mid-talk, with the saved position shown while it reconnects
 - Bible passages in a large Kaiti font, with links to the church’s original PDF handouts where available
 - Listening history, download to phone, and offline playback of downloaded recordings
-- Adjustable text size and light/dark themes; works in any phone browser
-- A built-in guide to keeping playback going on a locked screen, for iPhone and the main Android brands used in China (Xiaomi, Huawei/Honor, OPPO, vivo)
+- One text-size setting for the whole site; the phone's back key closes the page or passage on top
+- A built-in guide to keeping playback going on a locked screen, for iPhone and the main Android brands used in China (Xiaomi, Huawei/Honor, OPPO, vivo), whether the site is opened in WeChat or a browser
 - Daily auto-update: a scheduled GitHub Actions job checks for new Sunday talks and adds them automatically
 
 ## How it works
@@ -20,7 +20,7 @@ A mobile-friendly listening app for the Sunday Mandarin talks of St Helen's Bish
 | File | Purpose |
 |---|---|
 | `index.html` | App, archived talk list and links to church handouts |
-| `assets/` | Botanical styles, paper texture, supplied lily collage, olive branches and gold brushstroke, plus six covers reused by sermon series |
+| `assets/` | Botanical styles, paper texture, supplied lily collage, olive branches and gold brushstroke, 36 talk covers and a Kaiti font subset covering the whole OCCB text |
 | `scripture.js`, `occ-bible.json` | Shared OCCB passage lookup for archived and newly added talks |
 | `build_occ_bible.py` | Rebuilds the verse index from the eBible OCCB Simplified USFX archive |
 | `latest.json` | Talks published since the archive snapshot; the live site also checks the main-branch feed between Pages builds |
